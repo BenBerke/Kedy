@@ -30,8 +30,9 @@ extern fenster f;
 #define FH 600
 #define SS (FW * FH)
 
-#define bufcord f.buf[x + y * FW]
-#define bbcord bb[x + y * FW]
+#define bufcord f.buf[(x) + (y) * FW]
+#define cordtobuf(x, y) bb[(x) + (y) * FW]
+#define bbcord bb[(x) + (y) * FW]
 #define rgbcolor(r, g, b) (0xFF000000 | ((r) << 16) | ((g) << 8) | (b))
 
 #define printl(fmt,...) printf(fmt "\n", ##__VA_ARGS__);

@@ -5,11 +5,15 @@
 #include "../headers/renderer.h"
 #include "../headers/input_manager.h"
 #include "../headers/simulator.h"
+#include "../headers/file_loader.h"
 
 int main(void) {
     fenster_open(&f);
 
     r_set_pixel(100, 100, rgbcolor(255, 255, 0));
+
+    Texture testpng;
+    fl_load_png("C:/Users/berke/Desktop/CLion Projects/Kedy/161.png", &testpng);
 
     uint32_t t = 0;
     int64_t now = fenster_time();
@@ -20,7 +24,7 @@ int main(void) {
 
         r_clear();
 
-        r_set_pixel(100, 100, SAND);
+        r_draw_texture(&testpng, 100, 100);
 
         s_run();
 
